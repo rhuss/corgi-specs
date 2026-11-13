@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-11
+Last updated: 2026-11-13
 
 ## Sessions
 
@@ -19,6 +19,7 @@ Last updated: 2026-11-11
 | 11 | 2026-11-09 | aprofile-registry | active | - | - |
 | 12 | 2026-11-11 | openshell-machine-provider | active | - | - |
 | 13 | 2026-11-11 | standalone-patch-build-tool | active | - | - |
+| 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -93,6 +94,12 @@ Last updated: 2026-11-11
 - Bun-compiled single binary vs a rewrite in Go or Rust (from #13)
 - Config format, and private vs team-shareable patch list (from #13)
 - Which of shared rerere, bisection, check caching and carry-commit mode go into v1 (from #13)
+- Whether Ghostty passes Alt-drag and Ctrl-drag through on macOS (also iTerm2, Terminal.app) (from #14)
+- Whether Ghostty selection text keeps trailing spaces (reliability of the right-edge check) (from #14)
+- Pattern lists for "looks like a command" vs "looks like data", plus a recorded harness-output test corpus (from #14)
+- Whether the copy toast should say "copied as one line" (from #14)
+- Flattening when a selection mixes a command with its output (from #14)
+- Cleanup setting name and its place on the settings screen (from #14)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
