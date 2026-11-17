@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-13
+Last updated: 2026-11-17
 
 ## Sessions
 
@@ -20,6 +20,7 @@ Last updated: 2026-11-13
 | 12 | 2026-11-11 | openshell-machine-provider | active | - | - |
 | 13 | 2026-11-11 | standalone-patch-build-tool | active | - | - |
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
+| 15 | 2026-11-17 | workspace-auto-order | active | - | - |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -100,6 +101,15 @@ Last updated: 2026-11-13
 - Whether the copy toast should say "copied as one line" (from #14)
 - Flattening when a selection mixes a command with its output (from #14)
 - Cleanup setting name and its place on the settings screen (from #14)
+- Whether dragging within the active group stays allowed under auto-order (from #15)
+- What counts as a running process for the auto-archive guard (from #15)
+- Threshold validation, and "pause after" not shorter than "stale after" (from #15)
+- Whether auto-order settings appear on the setup screen or only in `settings.json` (from #15)
+- Idle clocks and pause state across a daemon restart (from #15)
+- Fade palette tokens and how the fade combines with the section tint (#08) and selected row (from #15)
+- Manual order when auto-order is switched off again (from #15)
+- Notice in the viewer after an auto-archive (from #15)
+- Older viewers and the new group and idle-age fields (from #15)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
