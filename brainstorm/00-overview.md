@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-17
+Last updated: 2026-11-19
 
 ## Sessions
 
@@ -21,6 +21,7 @@ Last updated: 2026-11-17
 | 13 | 2026-11-11 | standalone-patch-build-tool | active | - | - |
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
 | 15 | 2026-11-17 | workspace-auto-order | active | - | - |
+| 16 | 2026-11-19 | corgi-voice-extraction | active | - | - |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -110,6 +111,12 @@ Last updated: 2026-11-17
 - Manual order when auto-order is switched off again (from #15)
 - Notice in the viewer after an auto-archive (from #15)
 - Older viewers and the new group and idle-age fields (from #15)
+- Is about 500 ms per remote send acceptable, or should the tool call the remote `corgi` over Corgi's SSH connection directly (saving local startup), or speak the daemon's HTTP/WebSocket protocol ([#144](https://github.com/tals/corgi/pull/144))? (from #16)
+- How the tool finds the `corgi` binary (PATH, a shell alias such as `corgi-custom`, an explicit setting). (from #16)
+- Whether the parked voice brainstorms, glossary (02) and speaker separation (04), now belong to `corgi-voice`. (from #16)
+- How errors from `pane send` (hibernated or exited pane, unreachable machine) map onto the history's `✗` rows. (from #16)
+- Where models and settings live once the tool no longer runs under Corgi (`~/.cache/corgi/voice/` today). (from #16)
+- Whether `corgi-voice` keeps a Corgi-like look by reading Corgi's theme or the terminal's palette. (from #16)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
