@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-19
+Last updated: 2026-11-21
 
 ## Sessions
 
@@ -18,10 +18,10 @@ Last updated: 2026-11-19
 | 10 | 2026-11-05 | bun-build-cleanup | idea | - | - |
 | 11 | 2026-11-09 | aprofile-registry | active | - | - |
 | 12 | 2026-11-11 | openshell-machine-provider | active | - | - |
-| 13 | 2026-11-11 | standalone-patch-build-tool | active | - | - |
+| 13 | 2026-11-11 (rev. 2026-11-21) | standalone-patch-build-tool (debaser) | active | - | - |
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
 | 15 | 2026-11-17 | workspace-auto-order | active | - | - |
-| 16 | 2026-11-19 | corgi-voice-extraction | active | - | - |
+| 16 | 2026-11-19 | corgi-voice-extraction | active | corgi-voice `001-corgi-voice-extraction` | - |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -91,11 +91,13 @@ Last updated: 2026-11-19
 - What replaces SSH's second-connection recovery and separate data connection on the exec-stream transport? (from #12)
 - Second phase: one standard Corgi image or a per-project sandcast image? (from #12)
 - Second phase: is clone-in and push-out enough for long-lived sandboxes, or is syncing a local checkout wanted? (from #12)
-- How fixes flow between #117 and the standalone tool while both evolve (manual port or sync script) (from #13)
-- Name for the standalone tool and a collision check (from #13)
-- Bun-compiled single binary vs a rewrite in Go or Rust (from #13)
-- Config format, and private vs team-shareable patch list (from #13)
-- Which of shared rerere, bisection, check caching and carry-commit mode go into v1 (from #13)
+- debaser: recipe and patch-list file format, and how a recipe names what it extends (from #13)
+- debaser: where per-patch acceptance checks are written and how expected output is matched (from #13)
+- debaser: how a project-repo recipe is found and trusted on first use (from #13)
+- debaser: failure-parser interface that keeps the core language-free (from #13)
+- debaser: turning `tests/custom_build.test.ts` into a behavior contract (scenario list or ported tests) (from #13)
+- debaser: which of shared rerere, bisection, check caching and carry-commit mode join v1 (from #13)
+- debaser: binary-size and Bun Worker spike under `bun build --compile` (from #13)
 - Whether Ghostty passes Alt-drag and Ctrl-drag through on macOS (also iTerm2, Terminal.app) (from #14)
 - Whether Ghostty selection text keeps trailing spaces (reliability of the right-edge check) (from #14)
 - Pattern lists for "looks like a command" vs "looks like data", plus a recorded harness-output test corpus (from #14)
@@ -112,11 +114,7 @@ Last updated: 2026-11-19
 - Notice in the viewer after an auto-archive (from #15)
 - Older viewers and the new group and idle-age fields (from #15)
 - Is about 500 ms per remote send acceptable, or should the tool call the remote `corgi` over Corgi's SSH connection directly (saving local startup), or speak the daemon's HTTP/WebSocket protocol ([#144](https://github.com/tals/corgi/pull/144))? (from #16)
-- How the tool finds the `corgi` binary (PATH, a shell alias such as `corgi-custom`, an explicit setting). (from #16)
 - Whether the parked voice brainstorms, glossary (02) and speaker separation (04), now belong to `corgi-voice`. (from #16)
-- How errors from `pane send` (hibernated or exited pane, unreachable machine) map onto the history's `✗` rows. (from #16)
-- Where models and settings live once the tool no longer runs under Corgi (`~/.cache/corgi/voice/` today). (from #16)
-- Whether `corgi-voice` keeps a Corgi-like look by reading Corgi's theme or the terminal's palette. (from #16)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
