@@ -3,6 +3,7 @@
 **Date:** 2026-11-11
 **Status:** active
 **Research:** [13-standalone-patch-build-tool-research.md](13-standalone-patch-build-tool-research.md)
+**Revisited:** 2026-11-21 (debaser, approach B; see the Revisit section)
 **Related:** [09-custom-build.md](09-custom-build.md) (this revisits its dropped approach C, "keep the tool outside")
 
 ## Problem Framing
@@ -177,3 +178,120 @@ Answer first when picking this up:
 ### corgi migration
 - corgi's steps (notably `bun build.ts --native-only` before unit tests) become corgi's config, not tool code.
 - Migration of `INTEGRATION.md` and the `integration-rebase` skill (open since #09) onto the standalone tool instead of the corgi script.
+
+---
+
+## Revisit: 2026-11-21
+
+### Updated Problem Framing
+
+The tool gets a name, **debaser**, and a sharper goal: full decoupling from corgi before anything else. Debaser keeps a patched build of someone else's project (upstream plus an ordered patch list of upstream PRs, fork PRs, fork branches and own branches). Every rebuild fetches, rebases own branches, merges, verifies, and produces a **runnable artifact**. A conflict or a failing check goes to an agent harness first, and to the user only when the agent can't fix it. Rollback returns to the last good build. Corgi stops carrying `scripts/custom_build` and uses debaser with a recipe.
+
+Success: corgi and rtk both rebuild unattended with their patches, with no more babysitting than today's custom-build tool, and `status` answers at a glance what needs patching, how far upstream moved, and what state each PR is in. A successful build has every live patch merged and passes all checks, project-wide and per patch.
+
+Anti-goals (Roland):
+- Needing more babysitting than the current custom-build tool.
+- Making the current state harder to understand: what needs patching, where upstream moved, what the PRs are doing.
+
+**Pilot projects:** corgi (Bun/TypeScript plus Zig) and **rtk-ai/rtk** (Rust, cargo; 87k stars, more than 5,000 PRs, very active). Proposed rtk patch set, chosen to exercise every source kind and produce real conflicts in rtk's command registry:
+
+| Patch | Kind | Why |
+|---|---|---|
+| [rtk-ai/rtk#2569](https://github.com/rtk-ai/rtk/pull/2569) podman rewrite support | upstream PR (open since 2026-08) | podman calls bypass rtk today ([#2548](https://github.com/rtk-ai/rtk/issues/2548)) |
+| [rtk-ai/rtk#4891](https://github.com/rtk-ai/rtk/pull/4891) show install failures verbatim | upstream PR | likely to merge soon; exercises "drop merged patches" |
+| own branch: `bun test` / `bun typecheck.ts` filter | own branch | open gap ([#1316](https://github.com/rtk-ai/rtk/issues/1316), [#2936](https://github.com/rtk-ai/rtk/issues/2936)); corgi's daily loop |
+| own branch: `zig build` filter | own branch | corgi's native layer; nothing upstream |
+
+### Name check: debaser (2026-11-21)
+
+| Where | Status |
+|---|---|
+| GitHub `debaser` | taken by a personal user account (since 2008); `rhuss/debaser` is fine |
+| GitHub repos | 49 hits; largest `rebus-org/Debaser` (53 stars, SQL Server upserts), nothing build-related |
+| npm | squatted (`0.0.0` placeholder); `@rhuss/debaser` if ever needed |
+| crates.io | taken (release name generator) |
+| PyPI, Homebrew | free |
+| Domains | `.com`, `.io`, `.org`, `.dev` registered; `debaser.sh` free |
+
+### New Approaches Considered
+
+#### A: Extract with history, keep corgi working, then generalize
+Move `scripts/custom_build` with history, reach parity with a corgi recipe guarded by the existing integration suite, then open the seams one at a time.
+- Pros: keeps the hard-won behavior; never a phase where debaser needs more babysitting.
+- Cons: corgi assumptions threaded through `run.ts` (1,900 lines) take several passes to untangle; the plugin boundaries come out of refactoring rather than design.
+
+#### B: Design the plugin model first, port modules into it (chosen)
+Define recipe, failure parser, harness adapter and acceptance check interfaces first, then port git, rebase, live view and timings as libraries underneath.
+- Pros: a clean architecture with no corgi code or names in the core from day one.
+- Cons: long gap to parity; behavior pinned by the integration suite is easy to lose in a rewrite, which is exactly the babysitting anti-goal.
+
+#### C: Generalize inside tals/corgi#117, extract later (dropped)
+Asks the corgi maintainer to review a general build tool and contradicts the goal of independence.
+
+### Updated Decision
+
+**Approach B (Roland, 2026-11-21)**, accepting the rewrite risk in exchange for full decoupling from corgi. "Keep the spirit": the scenarios in `tests/custom_build.test.ts` (about 3,200 lines) become debaser's **behavior contract**. Every behavior they pin down is either carried over or dropped on purpose, with the reason recorded.
+
+This supersedes the 2026-11-11 decision to develop in parallel with the same module layout as #117. **[tals/corgi#117](https://github.com/tals/corgi/pull/117) is frozen**: only critical fixes from now on, new behavior goes into debaser only. Once debaser reaches parity, #117 shrinks to the build-identity stamping plus a docs pointer.
+
+### Key Requirements (revisit)
+
+**Constraints Roland owns**
+- Name: debaser. Home: `rhuss/debaser`.
+- TypeScript on Bun, compiled to a single binary.
+- The end result of a rebuild is a runnable binary or artifact.
+- Verification: project-wide checks **plus per-patch acceptance checks**.
+- Harness adapters for claude, codex, **pi and opencode**.
+- Recipes, both generic ones and ones for specific projects (corgi, rtk), maintained in the debaser repo and extensible by project owners.
+
+**Checks**
+- Project-wide: the language's flow (dependencies, format, lint, typecheck, test, build), run on the merged tree, with retry, the plain-upstream baseline, and failure parsing, all pluggable per language. rtk: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, `cargo build --release`, artifact `target/release/rtk`.
+- Per patch (my proposals): an acceptance check runs **after** the build, against the artifact, so a failure blames only that patch and gives the harness a narrow target. A check is a command plus an expected outcome (exit code at minimum, optional output match). A patch without one is allowed but reported as "unverified".
+
+**Recipes**
+- A recipe (per project, shareable) holds checks, failure parsers, install triggers, the artifact path, the after-build command and prompt overrides. It is kept apart from the **patch list** (per person, always outside the project).
+- Layers, each able to extend the one below: (1) generic recipes in debaser (`bun-ts`, `rust-cargo`, `go`, `python-uv`, `node-npm`, `zig`), detected from project files or named; (2) project recipes in debaser's repo matched by upstream repository (`tals/corgi` extends `bun-ts` with the native-only build before tests, the `corgi-custom` artifact and hot reload; `rtk-ai/rtk` extends `rust-cargo`); (3) a recipe committed in the project's own repo, which wins over (2); (4) local overrides beside the patch list.
+- My proposals: recipes ship inside the binary and are versioned with debaser, with no fetching at runtime (a recipe is code that runs as you). Recipes are declarative; failure parsers (`bun-test`, `cargo-test`, `tsc`, `pytest`, `go-test`) are code in debaser. A check without a parser still works, without narrowed retries or implicated-patch detection.
+
+**Harness**
+- One adapter per agent: how to run it non-interactively, how to pass the prompt, how to turn on its event stream (`claude --output-format stream-json`, `codex exec --json`, `pi -p --mode json`, `opencode run --format json`), and how to read text, activity and tokens from it. Plus a **plain** adapter for any command (text log, tokens unknown). A new agent is one adapter.
+- The user writes the command; the adapter only adds streaming flags.
+- My proposals: debaser does not translate tool permissions between agents (Claude `--allowedTools`, pi `--tools`, opencode agent definitions differ too much); docs show a safe example per agent. The harness can be chosen per task (conflict, failing check, failing acceptance check, rebase), defaulting to one for all. Prompts are templates shipped with debaser, overridable per project, with no corgi wording.
+
+**Visibility**
+- A unified `status` view, early after parity: per patch, upstream drift, PR state (open, merged, closed), rebase need, last check and acceptance results, and how far upstream has moved since the last build.
+
+**In scope (v1)**
+- Standalone tool and repo, no corgi code or names in the core.
+- Plugin model: recipes, failure parsers, harness adapters, acceptance checks.
+- Today's behavior rebuilt on it: fetch, own-branch rebase, merge with rerere, checks, build, acceptance checks, verified harness fixes, handoffs, rollback, live view, timings, push with lease.
+- Built-in recipes: `bun-ts`, `rust-cargo`, `tals/corgi`, `rtk-ai/rtk`.
+- Harness adapters: claude, codex, pi, opencode, plain.
+- The `status` view above.
+- On the corgi side, #117 shrinks to identity stamping plus a docs pointer.
+
+**Out of scope (v1, my calls)**
+- GitLab and other forges (sources stay behind an interface, GitHub-only).
+- Fetching recipes at runtime; translating agent permissions.
+- npm publishing (Homebrew and GitHub releases only).
+- Automatic migration of `.custom-build/config.json`; a one-shot import command is a nice-to-have.
+
+**Things that go away**
+- The self-copy into `work/tool/`: an installed binary doesn't live in the tree it resets.
+- `CORGI_CUSTOM_BUILD_*` environment variables, `dist/corgi-custom` and corgi wording in prompts move into the corgi recipe or debaser's own names.
+
+### Resolved from 2026-11-11
+- Fix flow between #117 and the standalone tool: #117 is frozen; no porting.
+- Name: debaser, checked above.
+- Bun-compiled binary: yes.
+- Config: recipe (shareable, layered) split from the patch list (private). Format still open.
+- More harness kinds: pi and opencode join claude and codex, through adapters.
+
+### Open Threads
+- Recipe and patch-list file format (JSON as today, TOML, YAML), and how a recipe names what it extends.
+- How an acceptance check is written per patch (in the patch list, or shipped with an own branch) and how its expected output is matched.
+- How a project-repo recipe is found (fixed path, name) and trusted on first use.
+- Interface for failure parsers: what a parser returns (failed files, failed tests, implicated paths, summary) so the core stays language-free.
+- How the behavior contract is extracted from `tests/custom_build.test.ts`: a scenario list, or ported tests run against debaser.
+- Whether shared rerere, bisection, check caching or carry-commit mode join v1 (still open from 2026-11-11).
+- The binary-size and Bun Worker checks from the 2026-11-11 spike, still to run.
