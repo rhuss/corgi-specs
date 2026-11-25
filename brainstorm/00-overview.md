@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-21
+Last updated: 2026-11-25
 
 ## Sessions
 
@@ -22,6 +22,7 @@ Last updated: 2026-11-21
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
 | 15 | 2026-11-17 | workspace-auto-order | active | - | - |
 | 16 | 2026-11-19 | corgi-voice-extraction | active | corgi-voice `001-corgi-voice-extraction` | - |
+| 17 | 2026-11-25 | cross-session-recall | active | - | - |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -115,6 +116,13 @@ Last updated: 2026-11-21
 - Older viewers and the new group and idle-age fields (from #15)
 - Is about 500 ms per remote send acceptable, or should the tool call the remote `corgi` over Corgi's SSH connection directly (saving local startup), or speak the daemon's HTTP/WebSocket protocol ([#144](https://github.com/tals/corgi/pull/144))? (from #16)
 - Whether the parked voice brainstorms, glossary (02) and speaker separation (04), now belong to `corgi-voice`. (from #16)
+- Where the recall skill lives: shipped with Corgi, personal-skills, cc-memory, or its own plugin (from #17)
+- Keeping transcript reading cheap during recall (from #17)
+- Ranking signals for candidate sessions (name, directory, recency, matches, live state), input for a `corgi recall` command (from #17)
+- Excluding the calling session and mention-only sessions (roundup summaries) from recall (from #17)
+- Recall when the live source session is asleep or busy (from #17)
+- Feeding confirmed recall summaries into cc-memory (relates to cc-memory #22) (from #17)
+- Showing the pane ID in the hover card or pane menu (from #17)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
