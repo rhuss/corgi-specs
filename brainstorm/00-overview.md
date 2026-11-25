@@ -23,6 +23,7 @@ Last updated: 2026-11-25
 | 15 | 2026-11-17 | workspace-auto-order | active | - | - |
 | 16 | 2026-11-19 | corgi-voice-extraction | active | corgi-voice `001-corgi-voice-extraction` | - |
 | 17 | 2026-11-25 | cross-session-recall | active | - | - |
+| 18 | 2026-11-25 | fetch-link-peeks | active | - | pending |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)
@@ -122,6 +123,12 @@ Last updated: 2026-11-25
 - Recall when the live source session is asleep or busy (from #17)
 - Feeding confirmed recall summaries into cc-memory (relates to cc-memory #22) (from #17)
 - Showing the pane ID in the hover card or pane menu (from #17)
+- Fetches as a Tricks hook or an API of its own, and the name (from #18)
+- Fetch-specific limits inside Tricks: replies over 64 KiB, network wait vs the 5 s budget (from #18)
+- Whether the file peek becomes a provider on the same pipeline (from #18)
+- Card `actions` from the start, leaving room for a "Summarize" action on any peek (from #18)
+- Comments on a Fetch card: none, a count, or the latest few (from #18)
+- Markdown renderer for card bodies and images in descriptions (from #18)
 
 ## Parked Ideas
 - Voice glossary for domain vocabulary (#02)
