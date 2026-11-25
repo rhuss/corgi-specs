@@ -116,7 +116,6 @@ Last updated: 2026-11-25
 - Older viewers and the new group and idle-age fields (from #15)
 - Is about 500 ms per remote send acceptable, or should the tool call the remote `corgi` over Corgi's SSH connection directly (saving local startup), or speak the daemon's HTTP/WebSocket protocol ([#144](https://github.com/tals/corgi/pull/144))? (from #16)
 - Whether the parked voice brainstorms, glossary (02) and speaker separation (04), now belong to `corgi-voice`. (from #16)
-- Where the recall skill lives: shipped with Corgi, personal-skills, cc-memory, or its own plugin (from #17)
 - Keeping transcript reading cheap during recall (from #17)
 - Ranking signals for candidate sessions (name, directory, recency, matches, live state), input for a `corgi recall` command (from #17)
 - Excluding the calling session and mention-only sessions (roundup summaries) from recall (from #17)
