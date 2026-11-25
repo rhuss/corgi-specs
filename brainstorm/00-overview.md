@@ -23,7 +23,7 @@ Last updated: 2026-11-25
 | 15 | 2026-11-17 | workspace-auto-order | active | - | - |
 | 16 | 2026-11-19 | corgi-voice-extraction | active | corgi-voice `001-corgi-voice-extraction` | - |
 | 17 | 2026-11-25 | cross-session-recall | active | - | - |
-| 18 | 2026-11-25 | fetch-link-peeks | active | - | pending |
+| 18 | 2026-11-25 | fetch-link-peeks | active | - | [#225](https://github.com/tals/corgi/issues/225) |
 
 ## Open Threads
 - How `corgi voice --ssh host` reaches the remote daemon (socket forwarding vs stdio bridge) (from #01)

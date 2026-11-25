@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-25
 **Status:** active
-**Issue:** pending (posting to tals/corgi blocked by a GitHub incident on 2026-11-25)
+**Issue:** https://github.com/tals/corgi/issues/225
 
 ## Problem Framing
 
