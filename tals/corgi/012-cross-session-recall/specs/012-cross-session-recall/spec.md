@@ -125,7 +125,7 @@ A user wants every agent session to know about recall. They opt in with one Corg
 - **FR-003**: The recall skill's description MUST name the requests that should trigger it: recalling what an earlier or other session learned, decided or found, and handing a task to the session that owns an area.
 - **FR-004**: The existing Corgi agent skill MUST gain a short pointer (one or two lines) to the recall skill and how to print it (`corgi skill show recall`). The Corgi prompt MUST NOT embed the recall skill.
 - **FR-005**: User documentation (reference and README) MUST describe the `corgi skill` commands, show `corgi skill install recall` as the way to install, and mention `corgi skill show recall` for agents without skill folders. The CLI help MUST list the `corgi skill` group.
-- **FR-006**: The recall skill MUST stay under 120 lines, so it loads cheaply on demand.
+- **FR-006**: The recall skill MUST stay under 140 lines, so it loads cheaply on demand.
 - **FR-007**: The recall skill's name MUST be `corgi-recall`.
 
 **Skill command**

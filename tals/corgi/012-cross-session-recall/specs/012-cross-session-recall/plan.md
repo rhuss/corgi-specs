@@ -28,13 +28,13 @@ Changes:
 **Testing**: `bun test src` (unit, with a temporary `HOME` and provider config env), `bun integration.ts cli`, manual runbook for agent behavior
 **Target Platform**: the `corgi` CLI on macOS and Linux
 **Project Type**: CLI plus bundled agent instructions
-**Performance Goals**: recall skill under 120 lines (FR-006); Corgi prompt instructions grow by at most 2 lines (SC-004)
+**Performance Goals**: recall skill under 140 lines (FR-006); Corgi prompt instructions grow by at most 2 lines (SC-004)
 **Constraints**: no daemon command, wire protocol or saved-state change (FR-032); opt-in only (FR-042); never overwrite or delete files Corgi did not write (FR-044, FR-045); user-facing strings through i18n
 **Scale/Scope**: one new module and test, CLI wiring, help, docs, adjustments to existing tests and sandbox intro
 
 ## Global Constraints
 
-- Recall skill under 120 lines (FR-006); Corgi prompt grows by at most two lines (SC-004).
+- Recall skill under 140 lines (FR-006); Corgi prompt grows by at most two lines (SC-004).
 - No daemon commands, wire protocol or saved-state changes (FR-032).
 - Nothing writes skills except `corgi skill install` (FR-042).
 - The recall skill writes nothing and never sends without confirmation (FR-021, FR-031).

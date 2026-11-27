@@ -9,7 +9,7 @@ Recall stores nothing. The `corgi skill` command writes only skill files on requ
 | key | registry | closed set: `corgi`, `recall` |
 | name | front matter | `corgi` or `corgi-recall` (FR-007); used as the installed folder name |
 | description | front matter | for `recall`, names recall and handover triggers (FR-003); shown by `corgi skill list` |
-| text | asset file | printed verbatim by `show`, written verbatim by `install`; recall under 120 lines (FR-006) |
+| text | asset file | printed verbatim by `show`, written verbatim by `install`; recall under 140 lines (FR-006) |
 
 ## Skill folder
 
