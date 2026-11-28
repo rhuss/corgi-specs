@@ -75,7 +75,13 @@ Rationale: tals rewrote the message in 8 of 10 merged PRs; PRs already in this s
   the issue that agreed to any new concept (Principle II).
 - `plan.md` MUST estimate the change size against the 300-line threshold (Principle III) and
   name the upstream issue when the threshold is exceeded.
-- The review-plan and review-code gates MUST check compliance with Principles I to V.
+- Spec Kit enforces Principles I to III where it reads this file: `specify`, `clarify`, `plan`
+  (its Constitution Check), `tasks`, `analyze`, `checklist`, `implement`, `converge` and the
+  spex `review-spec` gate. The spex `review-plan`, `review-code`, `submit` and `finish` steps
+  do not read it.
+- Principles IV and V apply when commits, PRs and comments are written, which happens outside
+  the stages above. They are enforced by the `tals-corgi-pr-rules` feedback memory of the Corgi
+  project, which MUST be kept consistent with this constitution.
 - Automated tools (cc-review triage, spex ship) MUST NOT push their own bot-fix commits or post
   their markers on `tals/corgi`; their output is folded and rewritten per Principles IV and V
   first.
@@ -97,6 +103,9 @@ Rationale: tals rewrote the message in 8 of 10 merged PRs; PRs already in this s
   way that shows a new pattern, the pattern is added here with its evidence (PR numbers).
 - Versioning: MAJOR for removed or redefined principles, MINOR for new principles or materially
   expanded guidance, PATCH for clarifications.
-- Compliance is reviewed at the spec, plan and code review gates and before every PR is opened.
+- Compliance is checked by the stages named in Spec Kit Workflow Constraints and, for
+  Principles IV and V, before every commit, PR and comment.
+- The versioned copy lives in `rhuss/corgi-specs` at `tals/corgi/constitution.md`; every
+  amendment MUST be copied there and to every checkout's `.specify/memory/constitution.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.0.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
