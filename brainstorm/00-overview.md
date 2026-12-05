@@ -1,6 +1,6 @@
 # Brainstorm Overview
 
-Last updated: 2026-11-25
+Last updated: 2026-12-05
 
 ## Sessions
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-25
 | 08 | 2026-11-02 | workspace-section-tint | active | - | - |
 | 09 | 2026-11-04 | custom-build | active | - | - |
 | 10 | 2026-11-05 | bun-build-cleanup | idea | - | - |
-| 11 | 2026-11-09 | aprofile-registry | active | - | - |
+| 11 | 2026-11-09 (rev. 2026-12-05) | aprofile-registry (Corgi-owned account sources) | active | - | - |
 | 12 | 2026-11-11 | openshell-machine-provider | active | - | - |
 | 13 | 2026-11-11 (rev. 2026-11-21) | standalone-patch-build-tool (debaser) | active | - | - |
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |
@@ -75,12 +75,11 @@ Last updated: 2026-11-25
 - Whether the `-dirty` check should ignore untracked files (from #10)
 - How to test that a build leaves no `.*.bun-build` file (from #10)
 - Whether to also ignore `.*.bun-build` in `.gitignore` (from #10)
-- Extra launch arguments (resume, YOLO) passed through an aprofile wrapper (from #11)
-- Sign-in flow for a signed-out registry account: wrapper login or Corgi's own (from #11)
-- Whether a registry account still sets the config-folder variable itself (from #11)
-- Headless agents from registry accounts launching through the wrapper (from #11)
-- Pitch: aprofile-specific reader or "external account registries" (from #11)
-- Where the registry color Trick ships (Corgi examples or aprofile) (from #11)
+- Sign-in for a signed-out source account: through `command`, or Corgi's own sign-in in `dir` (from #11)
+- Resume and headless agents through a source's `command` (from #11)
+- Timeout, cache lifetime, and where a failing account source's error shows up (from #11)
+- Removing a source row in Manage agents: hidden until shown again, like Omarchy's accounts? (from #11)
+- Color: a Trick on #74, or a `color` field in the account-source format (from #11)
 - Is a provider-neutral machine transport acceptable upstream, and is OpenShell a direction Corgi wants? (from #12)
 - Is `@nvidia/openshell-sdk` acceptable as a Corgi dependency while it is distributed through GitHub Packages? (from #12)
 - Is a sandbox the right Corgi machine boundary, or should an OpenShell gateway be the machine and its sandboxes become workspaces? (from #12)
