@@ -96,3 +96,77 @@ Approach A: discovery, wrapper launch and model in the core patch, color through
 - How to pitch it to Tal: aprofile-specific reader like Omarchy's, or framed as "external account
   registries" with aprofile as the first?
 - Does the color Trick ship as an example in Corgi or in aprofile's repository?
+
+---
+
+## Revisit: 2026-12-05
+
+### Updated Problem Framing
+
+Reading `registry.json` would make Corgi depend on aprofile, the smaller project. The consumer
+should own the contract: Corgi defines an account-source format, and aprofile (or any other profile
+manager) provides it.
+
+aprofile keeps the freedom to put settings into its wrappers that a folder cannot hold. Today those
+are the Codex model (Codex rewrites `config.toml` on `/model`), the model of a profile at share
+level `all`, `oauth-token` sign-in, keys read from variables the wrapper clears, and the `APROFILE_*`
+variables. So an entry carries an optional launch command, not just a folder.
+
+It must work with remote machines: the command runs on the machine whose daemon starts the agents,
+and its configuration is per machine. Corgi already works this way: each daemon builds
+`launcher.catalog` from its own accounts and its own `settings.json` (`src/server.ts:951`), and a
+viewer on another computer lists that.
+
+State on this machine: Claude's default account already is `claude/private`, because the daemon
+inherited `CLAUDE_CONFIG_DIR`. `codex/private` is missing because Codex's default is `~/.codex`.
+Workaround until then: `corgi account add codex private --dir <config_dir>`.
+
+### New Approaches Considered
+
+How Corgi finds sources:
+
+- **A: commands listed in the machine's `settings.json`, JSON on stdout (chosen).** Always
+  current; aprofile writes nothing anywhere; listing a command is the user's consent to run it,
+  which matters because entries carry launch commands. Costs a setting, plus a process run during
+  discovery that needs a timeout and a cache.
+- **B: drop-in folder Corgi owns** (`accounts.d/<tool>.json`). Rejected: aprofile would write into
+  Corgi (aprofile Principle V), a stale file leaves rows behind, and any writer of that folder can
+  make Corgi run commands.
+- Dropped: Corgi running every `corgi-accounts-*` on PATH (unasked execution during discovery);
+  settings pointing at a file each tool keeps in its own folder (a setting and a stale file).
+
+What an entry carries:
+
+- Discovery only (provider, folder, name, model). Rejected: caps aprofile at what a folder holds.
+- Discovery plus an optional launch command (chosen).
+
+### Updated Decision
+
+The Corgi-owned format (Approach B of 2026-11-09) replaces the aprofile-specific registry reader.
+Its earlier objections no longer hold: the source is a command, so aprofile writes no Corgi-defined
+file and stays pull-only, and the Omarchy reader stays as it is.
+
+Shape, as a proposal to settle with tals (the setting and field names are Claude's proposals):
+
+- A `settings.json` key `account_sources`: a list of commands as argument arrays, for example
+  `[["aprofile", "export", "--format", "corgi"]]`. Each machine has its own; that machine's daemon
+  runs them and starts the agents.
+- Output: `{"version": 1, "accounts": [{"provider", "dir", "name", "model"?, "command"?}]}`.
+- Rows are deduplicated by canonical `dir` against accounts Corgi already knows, the rule `known()`
+  applies today.
+- `command` contract: exec-style, so Corgi still sees the agent's process; passes Corgi's arguments
+  through unchanged; uses `dir`. An argument array, never a shell string. Without `command`, Corgi
+  starts the agent the usual way with the folder variable.
+- A failing, slow or malformed source contributes no rows.
+- aprofile side: `aprofile export --format corgi` prints the format from its registry, with
+  `wrapper_path` as `command`.
+
+Next step: a short issue on tals/corgi with a concrete use case, before any code (upstream rule 4).
+
+### Open Threads
+
+- Sign-in for a signed-out source account: through `command`, or Corgi's own sign-in in `dir`?
+- Resume and headless agents (`corgi headless start … --account`) through `command`.
+- Timeout, cache lifetime, and where a failing source's error shows up.
+- Removing a source row in Manage agents: hidden until shown again, like Omarchy's accounts?
+- Color: a Trick on #74 as planned, or a `color` field in the format?
