@@ -16,7 +16,7 @@ Last updated: 2026-12-05
 | 08 | 2026-11-02 | workspace-section-tint | active | - | - |
 | 09 | 2026-11-04 | custom-build | active | - | - |
 | 10 | 2026-11-05 | bun-build-cleanup | idea | - | - |
-| 11 | 2026-11-09 (rev. 2026-12-05) | aprofile-registry (Corgi-owned account sources) | active | - | - |
+| 11 | 2026-11-09 (rev. 2026-12-05) | aprofile-registry (Corgi-owned account sources) | active | - | [#270](https://github.com/tals/corgi/issues/270) |
 | 12 | 2026-11-11 | openshell-machine-provider | active | - | - |
 | 13 | 2026-11-11 (rev. 2026-11-21) | standalone-patch-build-tool (debaser) | active | - | - |
 | 14 | 2026-11-13 | copy-text-cleanup | active | - | - |

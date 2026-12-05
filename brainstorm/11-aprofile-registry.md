@@ -2,6 +2,7 @@
 
 **Date:** 2026-11-09
 **Status:** active
+**Issue:** https://github.com/tals/corgi/issues/270
 
 Companion brainstorm on the aprofile side: `aprofile/brainstorm/003-corgi-integration.md`
 (self-contained profile folders, registry `model` field). Related here: 07-agent-identity-color
