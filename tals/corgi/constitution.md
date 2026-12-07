@@ -63,9 +63,21 @@ Rationale: tals rewrites commit messages that ignore `AGENTS.md`.
 - PR comment replies MUST be short and answer only the question asked. Self-review tables and
   automated triage markers (such as `<!-- cc-review-triage -->`) MUST NOT be posted on tals's
   repository.
+- An upstream issue MUST open with a short body a human can read in a minute: the problem, who
+  hits it, and the smallest change that would solve it. It MUST be understandable without
+  opening anything collapsed.
+- Context for whoever implements the issue (reproduction steps, logs, code pointers, causes
+  already ruled out) MAY follow in one collapsed `<details>` block with a plain summary such as
+  "Reproduction and code pointers". The block MUST contain facts only and MUST NOT address
+  agents or give them instructions.
+- PR descriptions MUST NOT contain `<details>` blocks, because the description becomes the
+  squash commit; context that does not fit belongs in a linked issue. Hidden HTML comments MUST
+  NOT be used in issues, PRs or comments on tals's repository.
 
 Rationale: tals rewrote the message in 8 of 10 merged PRs; PRs already in this shape (#186,
-#187) were merged verbatim.
+#187) were merged verbatim. A collapsed block keeps issues short for tals while an agent that
+picks one up still gets the reproduction; it cannot go into a PR, whose description lands in
+the history of `main`.
 
 ## Spec Kit Workflow Constraints
 
@@ -79,9 +91,9 @@ Rationale: tals rewrote the message in 8 of 10 merged PRs; PRs already in this s
   (its Constitution Check), `tasks`, `analyze`, `checklist`, `implement`, `converge` and the
   spex `review-spec` gate. The spex `review-plan`, `review-code`, `submit` and `finish` steps
   do not read it.
-- Principles IV and V apply when commits, PRs and comments are written, which happens outside
-  the stages above. They are enforced by the `tals-corgi-pr-rules` feedback memory of the Corgi
-  project, which MUST be kept consistent with this constitution.
+- Principles IV and V apply when commits, PRs, issues and comments are written, which happens
+  outside the stages above. They are enforced by the `tals-corgi-pr-rules` feedback memory of the
+  Corgi project, which MUST be kept consistent with this constitution.
 - Automated tools (cc-review triage, spex ship) MUST NOT push their own bot-fix commits or post
   their markers on `tals/corgi`; their output is folded and rewritten per Principles IV and V
   first.
@@ -108,4 +120,4 @@ Rationale: tals rewrote the message in 8 of 10 merged PRs; PRs already in this s
 - The versioned copy lives in `rhuss/corgi-specs` at `tals/corgi/constitution.md`; every
   amendment MUST be copied there and to every checkout's `.specify/memory/constitution.md`.
 
-**Version**: 1.0.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-07
